@@ -1,0 +1,156 @@
+﻿<UserControl x:Class="Componentes.Tareas.TarjetaTarea"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinHeight="145"
+             Margin="0,0,0,12"
+             HorizontalAlignment="Stretch"
+             PreviewMouseLeftButtonDown="Tarjeta_MouseDown"
+             PreviewMouseMove="Tarjeta_MouseMove"
+             PreviewMouseLeftButtonUp="Tarjeta_MouseUp">
+
+    <UserControl.Resources>
+        <Style x:Key="BotonTarjeta" TargetType="Button">
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fondo"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fondo" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border x:Name="BordeTarjeta"
+            Background="#1D2B40"
+            BorderBrush="#30425D"
+            BorderThickness="1"
+            CornerRadius="11"
+            Padding="15">
+
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.12"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ETIQUETA -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                <Border Background="#253D5D" CornerRadius="5" Padding="8,4">
+                    <TextBlock Text="TAREA"
+                               FontSize="9"
+                               FontWeight="Bold"
+                               Foreground="#93C5FD"/>
+                </Border>
+            </StackPanel>
+
+            <!-- TÍTULO -->
+            <TextBlock Grid.Row="1"
+                       Text="{Binding Titulo, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Foreground="#F1F5F9"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,8"/>
+
+            <!-- DESCRIPCIÓN RESUMIDA -->
+            <TextBlock x:Name="TextoDescripcion"
+                       Grid.Row="2"
+                       Text="{Binding Descripcion, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                       FontSize="12"
+                       Foreground="#9BAEC5"
+                       TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis"
+                       MaxHeight="38"
+                       LineHeight="19"
+                       Margin="0,0,0,10"/>
+
+            <!-- FECHA DE VENCIMIENTO -->
+            <Border x:Name="PanelFecha"
+                    Grid.Row="3"
+                    Background="#253D5D"
+                    CornerRadius="6"
+                    Padding="8,5"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,12"
+                    Visibility="Collapsed">
+                <TextBlock x:Name="FechaTexto"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="#BFDBFE"/>
+            </Border>
+
+            <!-- DETALLES COMPLETOS, VISIBLES AL AMPLIAR -->
+            <Border x:Name="PanelDetalles"
+                    Grid.Row="4"
+                    Background="#172438"
+                    CornerRadius="7"
+                    Padding="10"
+                    Margin="0,0,0,12"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="DESCRIPCIÓN COMPLETA"
+                               FontSize="9"
+                               FontWeight="Bold"
+                               Foreground="#60A5FA"
+                               Margin="0,0,0,7"/>
+                    <TextBlock Text="{Binding Descripcion, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                               FontSize="12"
+                               Foreground="#CBD5E1"
+                               TextWrapping="Wrap"
+                               LineHeight="19"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ACCIONES -->
+            <Grid x:Name="PanelAcciones" Grid.Row="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="TaskFlow"
+                           FontSize="10"
+                           Foreground="#647C9B"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Editar"
+                            Style="{StaticResource BotonTarjeta}"
+                            Background="#304766"
+                            Foreground="#BFDBFE"
+                            Margin="0,0,7,0"
+                            Click="Editar_Click"/>
+                    <Button Content="Eliminar"
+                            Style="{StaticResource BotonTarjeta}"
+                            Background="#482B3A"
+                            Foreground="#FDA4AF"
+                            Click="Eliminar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

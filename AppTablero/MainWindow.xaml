@@ -1,0 +1,190 @@
+﻿<Window x:Class="AppTablero.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:componentes="clr-namespace:Componentes.Tareas;assembly=Componentes.Tareas"
+        Title="TaskFlow | Gestor de proyectos"
+        Width="1450"
+        Height="900"
+        MinWidth="1000"
+        MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B1120">
+
+    <Window.Resources>
+
+        <LinearGradientBrush x:Key="FondoPrincipal"
+                             StartPoint="0,0"
+                             EndPoint="1,1">
+            <GradientStop Color="#0B1120" Offset="0"/>
+            <GradientStop Color="#111C31" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Background="{StaticResource FondoPrincipal}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- CABECERA PRINCIPAL -->
+        <Border Grid.Row="0"
+                Background="#111C2F"
+                BorderBrush="#24334B"
+                BorderThickness="0,0,0,1"
+                Padding="32,20">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <!-- LOGOTIPO -->
+                    <Border Width="43"
+                            Height="43"
+                            CornerRadius="12"
+                            Background="#2563EB"
+                            Margin="0,0,14,0">
+
+                        <TextBlock Text="T"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel VerticalAlignment="Center">
+
+                        <TextBlock Text="TASKFLOW"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+
+                        <TextBlock Text="PROJECT MANAGEMENT"
+                                   FontSize="9"
+                                   FontWeight="SemiBold"
+                                   Foreground="#64748B"
+                                   Margin="0,3,0,0"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!-- ESTADO -->
+                <Border Grid.Column="1"
+                        Background="#162A2A"
+                        BorderBrush="#24534A"
+                        BorderThickness="1"
+                        CornerRadius="20"
+                        Padding="14,9"
+                        VerticalAlignment="Center">
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Ellipse Width="8"
+                                 Height="8"
+                                 Fill="#34D399"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,9,0"/>
+
+                        <TextBlock Text="Sistema operativo"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="#A7F3D0"
+                                   VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO -->
+        <Grid Grid.Row="1" Margin="32,28,32,20">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- TÍTULO -->
+            <Grid Grid.Row="0" Margin="0,0,0,22">
+
+                <StackPanel>
+
+                    <TextBlock Text="ESPACIO DE TRABAJO"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#60A5FA"/>
+
+                    <TextBlock Text="Mi tablero Kanban"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="#F8FAFC"
+                               Margin="0,7,0,0"/>
+
+                    <TextBlock Text="Planifica, organiza y controla el progreso de tus proyectos."
+                               FontSize="13"
+                               Foreground="#94A3B8"
+                               Margin="0,7,0,0"/>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- TABLERO -->
+            <Border Grid.Row="1"
+                    Background="#131F33"
+                    BorderBrush="#263750"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="22">
+
+                <componentes:TableroTareas x:Name="Tablero"/>
+
+            </Border>
+
+        </Grid>
+
+        <!-- PIE -->
+        <Border Grid.Row="2"
+                Background="#0E192B"
+                BorderBrush="#1E2B40"
+                BorderThickness="0,1,0,0"
+                Padding="32,12">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="TASKFLOW  ·  GESTIÓN INTELIGENTE DE TAREAS"
+                           FontSize="10"
+                           Foreground="#64748B"
+                           VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="Versión 1.0"
+                           FontSize="10"
+                           Foreground="#64748B"
+                           VerticalAlignment="Center"/>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
